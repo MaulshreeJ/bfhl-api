@@ -76,6 +76,17 @@ async function callGeminiAPI(question) {
   return text.split(/\s+/)[0];
 }
 
+// Root route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    message: "BFHL API is running",
+    endpoints: {
+      health: "GET /health",
+      bfhl: "POST /bfhl"
+    }
+  });
+});
+
 // GET /health
 app.get('/health', (req, res) => {
   res.status(200).json({
